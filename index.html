@@ -1,0 +1,884 @@
+<!DOCTYPE html>
+<html lang="es" class="scroll-smooth">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+  <title>Bloody Burguer · Montevideo</title>
+  <meta name="description" content="Hamburguesas artesanales gourmet en Punta Carretas, Montevideo. Pedí online directo por WhatsApp.">
+
+  <!-- Google Fonts: Anton (Display), Oswald (Labels/Prices), Plus Jakarta Sans (Body) -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Anton&family=Oswald:wght@500;600;700&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+
+  <!-- Tailwind CSS -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          colors: {
+            obsidian: '#09090B',
+            surface: '#121215',
+            surfaceLight: '#1A1A1F',
+            crimson: '#D90429',
+            crimsonHover: '#EF233C',
+            amberGold: '#FFB703',
+          },
+          fontFamily: {
+            display: ['Anton', 'Impact', 'sans-serif'],
+            condensed: ['Oswald', 'sans-serif'],
+            sans: ['"Plus Jakarta Sans"', 'system-ui', 'sans-serif'],
+          }
+        }
+      }
+    }
+  </script>
+
+  <style>
+    :root {
+      color-scheme: dark;
+    }
+
+    body {
+      background-color: #09090B;
+      color: #F8F9FA;
+      font-family: 'Plus Jakarta Sans', system-ui, sans-serif;
+      overflow-x: hidden;
+    }
+
+    /* Sutil textura de grano cinematográfico */
+    .noise-overlay {
+      position: fixed;
+      inset: 0;
+      pointer-events: none;
+      z-index: 40;
+      opacity: 0.032;
+      background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 200 200' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='noiseFilter'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.8' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23noiseFilter)'/%3E%3C/svg%3E");
+    }
+
+    /* Scrollbar personalizada */
+    ::-webkit-scrollbar {
+      width: 8px;
+    }
+    ::-webkit-scrollbar-track {
+      background: #09090B;
+    }
+    ::-webkit-scrollbar-thumb {
+      background: #27272A;
+      border-radius: 99px;
+    }
+    ::-webkit-scrollbar-thumb:hover {
+      background: #D90429;
+    }
+
+    /* Filtro Dark Mode para o iframe do mapa */
+    .dark-map-frame {
+      filter: invert(92%) hue-rotate(180deg) brightness(92%) contrast(94%) saturate(75%);
+    }
+
+    /* Animação suave de entrada */
+    @keyframes floatSlow {
+      0%, 100% { transform: translateY(0px); }
+      50% { transform: translateY(-6px); }
+    }
+    .animate-float {
+      animation: floatSlow 4s ease-in-out infinite;
+    }
+  </style>
+</head>
+<body class="pb-28 antialiased selection:bg-crimson selection:text-white">
+  <!-- Textura de Grão -->
+  <div class="noise-overlay" aria-hidden="true"></div>
+
+  <!-- Iluminação Ambiente Radial -->
+  <div class="pointer-events-none fixed inset-0 overflow-hidden z-0" aria-hidden="true">
+    <div class="absolute -top-40 -left-40 w-[500px] h-[500px] rounded-full bg-crimson/15 blur-[130px]"></div>
+    <div class="absolute top-1/3 -right-40 w-[450px] h-[450px] rounded-full bg-amberGold/10 blur-[140px]"></div>
+  </div>
+
+  <!-- =========================================================
+       NAVBAR GLASSMORPHISM
+       ========================================================= -->
+  <nav class="sticky top-0 z-30 bg-obsidian/85 backdrop-blur-xl border-b border-white/10">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 h-16 sm:h-20 flex items-center justify-between gap-4">
+      <!-- Logo -->
+      <a href="#top" class="flex items-center gap-2.5 group">
+        <span class="w-9 h-9 rounded-xl bg-crimson flex items-center justify-center shadow-lg shadow-crimson/30 group-hover:scale-105 transition-transform">
+          <svg class="w-5 h-5 text-white" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M12 2c.5 2.5 2 4 4 5.5 2.5 1.8 4 4.2 4 7.5a8 8 0 1 1-16 0c0-3.3 1.5-5.7 4-7.5 2-1.5 3.5-3 4-5.5Z"/>
+            <path d="M12 18a3 3 0 0 0 3-3c0-1.5-1-2.5-3-4-2 1.5-3 2.5-3 4a3 3 0 0 0 3 3Z"/>
+          </svg>
+        </span>
+        <span class="font-display text-2xl sm:text-3xl tracking-wider text-white">
+          BLOODY<span class="text-crimson">BURGUER</span>
+        </span>
+      </a>
+
+      <!-- Links Desktop -->
+      <ul class="hidden md:flex items-center gap-8 font-condensed text-sm tracking-[0.14em] uppercase text-zinc-400">
+        <li><a href="#diferencial" class="hover:text-amberGold transition-colors">Diferenciales</a></li>
+        <li><a href="#cartel" class="hover:text-amberGold transition-colors">Nuestro Cartel</a></li>
+        <li><a href="#ubicacion" class="hover:text-amberGold transition-colors">Ubicación &amp; Delivery</a></li>
+        <li><a href="#contacto" class="hover:text-amberGold transition-colors">Contacto</a></li>
+      </ul>
+
+      <!-- Status em Tempo Real (America/Montevideo) -->
+      <div class="flex items-center gap-3">
+        <div id="status-badge" class="flex items-center gap-2 px-3 py-1.5 rounded-full bg-surfaceLight border border-white/10 text-xs font-semibold text-zinc-200 shadow-inner">
+          <span id="status-dot" class="w-2 h-2 rounded-full bg-zinc-500"></span>
+          <span id="status-text">Cargando horario…</span>
+        </div>
+      </div>
+    </div>
+  </nav>
+
+  <!-- =========================================================
+       HERO SECTION COM FOTOGRAFIA REAL
+       ========================================================= -->
+  <header id="top" class="relative z-10 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 pt-8 pb-16 lg:py-20">
+    <div class="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-12 items-center">
+      
+      <!-- Coluna de Texto (7 colunas no desktop) -->
+      <div class="lg:col-span-7 space-y-6 text-center lg:text-left">
+        <div class="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-crimson/15 border border-crimson/30 text-amberGold font-condensed text-xs sm:text-sm tracking-[0.2em] uppercase">
+          <span>★</span>
+          <span>Hamburguesas Artesanales · Punta Carretas</span>
+        </div>
+
+        <h1 class="font-display text-6xl sm:text-7xl xl:text-[6.2rem] leading-[0.95] tracking-tight text-white uppercase">
+          BLOODY <span class="text-crimson drop-shadow-[0_0_30px_rgba(217,4,41,0.45)]">BURGUER</span>
+        </h1>
+
+        <p class="text-lg sm:text-xl text-zinc-300 max-w-xl mx-auto lg:mx-0 leading-relaxed">
+          <strong class="text-white font-semibold">Sabor que se disfruta.</strong> Carne seleccionada, pan brioche tostado en manteca y salsas de autor en el corazón de Montevideo.
+        </p>
+
+        <!-- CTAs Principais -->
+        <div class="flex flex-col sm:flex-row items-center justify-center lg:justify-start gap-4 pt-2">
+          <a href="#cartel" class="w-full sm:w-auto inline-flex items-center justify-center gap-2.5 bg-crimson hover:bg-crimsonHover text-white font-condensed font-bold text-base tracking-[0.12em] uppercase px-8 py-4 rounded-xl shadow-[0_0_28px_rgba(217,4,41,0.5)] hover:shadow-[0_0_38px_rgba(217,4,41,0.75)] transition-all hover:-translate-y-0.5">
+            <span>Ver nuestro cartel</span>
+            <svg class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M5 12h14M13 5l7 7-7 7"/></svg>
+          </a>
+          <a href="https://wa.me/59891234567?text=Hola%20Bloody%20Burguer!%20Quisiera%20hacer%20una%20reserva%20o%20consulta." target="_blank" rel="noopener noreferrer" class="w-full sm:w-auto inline-flex items-center justify-center gap-2.5 bg-surfaceLight/80 hover:bg-surfaceLight text-amberGold border-2 border-amberGold/70 hover:border-amberGold font-condensed font-bold text-base tracking-[0.12em] uppercase px-7 py-3.5 rounded-xl transition-all hover:-translate-y-0.5">
+            <svg class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 11.5a8.38 8.38 0 0 1-.9 3.8 8.5 8.5 0 0 1-7.6 4.7 8.38 8.38 0 0 1-3.8-.9L3 21l1.9-5.7a8.38 8.38 0 0 1-.9-3.8 8.5 8.5 0 0 1 4.7-7.6 8.38 8.38 0 0 1 3.8-.9h.5a8.48 8.48 0 0 1 8 8v.5z"/></svg>
+            <span>Reservar por WhatsApp</span>
+          </a>
+        </div>
+
+        <!-- Mini Métricas / Destaques -->
+        <div class="pt-4 flex flex-wrap items-center justify-center lg:justify-start gap-6 text-sm text-zinc-400 border-t border-white/10">
+          <div class="flex items-center gap-2">
+            <span class="text-amberGold text-base">★★★★★</span>
+            <span><strong class="text-white">4.9/5</strong> en Montevideo</span>
+          </div>
+          <span class="hidden sm:inline text-zinc-700">•</span>
+          <div>⚡ Delivery propio en <strong class="text-white">30–45 min</strong></div>
+          <span class="hidden sm:inline text-zinc-700">•</span>
+          <div>📍 <strong class="text-white">Av. 21 de Setiembre 2985</strong></div>
+        </div>
+      </div>
+
+      <!-- Coluna de Imagem Hero (5 colunas no desktop) -->
+      <div class="lg:col-span-5 relative max-w-md mx-auto lg:max-w-none w-full">
+        <!-- Glow atrás da foto -->
+        <div class="absolute -inset-2 rounded-[2rem] bg-gradient-to-tr from-crimson/50 via-amberGold/20 to-transparent blur-2xl opacity-75" aria-hidden="true"></div>
+        
+        <div class="relative rounded-[1.75rem] overflow-hidden bg-surface border border-white/15 shadow-2xl group">
+          <div class="aspect-[4/4.3] overflow-hidden bg-zinc-900">
+            <img 
+              src="https://images.unsplash.com/photo-1568901346375-23c9450c58cd?auto=format&fit=crop&w=1000&q=85" 
+              alt="Hamburguesa doble gourmet con cheddar fundido y bacon crocante de Bloody Burguer"
+              onerror="this.onerror=null;this.src='https://placehold.co/800x860/121215/FFB703?text=BLOODY+BURGUER';"
+              class="w-full h-full object-cover object-center group-hover:scale-105 transition-transform duration-700 ease-out"
+            >
+          </div>
+          
+          <!-- Gradiente inferior sutil para leitura dos badges -->
+          <div class="absolute inset-0 bg-gradient-to-t from-obsidian/90 via-obsidian/20 to-transparent"></div>
+
+          <!-- Badge Superior Direito Flutuante -->
+          <div class="animate-float absolute top-4 right-4 bg-obsidian/85 backdrop-blur-md border border-amberGold/40 rounded-2xl px-3.5 py-2 shadow-xl">
+            <div class="text-[11px] font-condensed tracking-widest uppercase text-amberGold">Smash Artesanal</div>
+            <div class="text-sm font-bold text-white">100% Carne Premium</div>
+          </div>
+
+          <!-- Legenda Inferior dentro do Card -->
+          <div class="absolute bottom-4 left-4 right-4 flex items-end justify-between gap-3">
+            <div>
+              <span class="inline-block bg-crimson text-white font-condensed text-xs font-bold tracking-widest uppercase px-3 py-1 rounded-full mb-1.5">
+                Favorita de la casa
+              </span>
+              <h2 class="font-condensed text-xl font-bold text-white uppercase tracking-wide">Cheddar Bacon · $520</h2>
+            </div>
+            <button onclick="quickAdd(2)" class="bg-amberGold hover:bg-amber-400 text-obsidian font-condensed font-bold text-xs uppercase tracking-wider px-4 py-2.5 rounded-xl shadow-lg transition-transform active:scale-95 cursor-pointer">
+              + Pedir esta
+            </button>
+          </div>
+        </div>
+      </div>
+
+    </div>
+  </header>
+
+  <!-- =========================================================
+       SEÇÃO 1: NUESTRO DIFERENCIAL (4 PILARES)
+       ========================================================= -->
+  <section id="diferencial" class="relative z-10 py-16 sm:py-24 border-t border-white/5 bg-surface/40">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="text-center max-w-2xl mx-auto mb-12 sm:mb-16">
+        <span class="font-condensed text-sm tracking-[0.2em] uppercase text-crimson font-bold">Por qué elegirnos</span>
+        <h2 class="font-display text-4xl sm:text-5xl text-amberGold uppercase tracking-wide mt-1">Nuestro Diferencial</h2>
+        <p class="text-zinc-400 mt-2 text-base sm:text-lg">Más que una hamburguesa, una experiencia.</p>
+      </div>
+
+      <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6">
+        <!-- Pilar 1 -->
+        <div class="group bg-surface hover:bg-surfaceLight border border-white/10 hover:border-crimson/50 rounded-2xl p-6 transition-all duration-300 hover:-translate-y-1 shadow-lg">
+          <div class="w-12 h-12 rounded-xl bg-crimson/15 border border-crimson/30 text-crimson flex items-center justify-center mb-5 group-hover:bg-crimson group-hover:text-white transition-colors">
+            <svg class="w-6 h-6" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M19 5c-1.5 0-2.8 1.4-3 2-3.5-1.5-11-.3-11 5 0 1.8 0 3 2 4.5V20h4v-2h3v2h4v-4c1-.5 1.7-1 2-2h2v-4h-2c0-1-.5-1.5-1-2V5z"/>
+              <path d="M2 9v1c0 1.1.9 2 2 2h1"/>
+            </svg>
+          </div>
+          <h3 class="font-condensed text-xl font-bold uppercase tracking-wider text-white mb-2">Carne de primera calidad</h3>
+          <p class="text-sm text-zinc-400 leading-relaxed">Blend exclusivo picado fresco todos los días para lograr costra crocante y centro jugoso.</p>
+        </div>
+
+        <!-- Pilar 2 -->
+        <div class="group bg-surface hover:bg-surfaceLight border border-white/10 hover:border-amberGold/50 rounded-2xl p-6 transition-all duration-300 hover:-translate-y-1 shadow-lg">
+          <div class="w-12 h-12 rounded-xl bg-amberGold/15 border border-amberGold/30 text-amberGold flex items-center justify-center mb-5 group-hover:bg-amberGold group-hover:text-obsidian transition-colors">
+            <svg class="w-6 h-6" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M11 20A7 7 0 0 1 9.8 6.1C15.5 5 17 4.48 19 2c1 2 2 4.18 2 8 0 5.5-4.78 10-10 10Z"/>
+              <path d="M2 21c0-3 1.85-5.36 5.08-6C9.5 14.52 12 13 13 12"/>
+            </svg>
+          </div>
+          <h3 class="font-condensed text-xl font-bold uppercase tracking-wider text-white mb-2">Ingredientes frescos y artesanales</h3>
+          <p class="text-sm text-zinc-400 leading-relaxed">Vegetales seleccionados de estación, pan artesanal horneado a diario y bacon ahumado real.</p>
+        </div>
+
+        <!-- Pilar 3 -->
+        <div class="group bg-surface hover:bg-surfaceLight border border-white/10 hover:border-crimson/50 rounded-2xl p-6 transition-all duration-300 hover:-translate-y-1 shadow-lg">
+          <div class="w-12 h-12 rounded-xl bg-crimson/15 border border-crimson/30 text-crimson flex items-center justify-center mb-5 group-hover:bg-crimson group-hover:text-white transition-colors">
+            <svg class="w-6 h-6" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M6 13.87A4 4 0 0 1 7.41 6a5.11 5.11 0 0 1 1.05-1.54 5 5 0 0 1 7.08 0A5.11 5.11 0 0 1 16.59 6 4 4 0 0 1 18 13.87V21H6Z"/>
+              <line x1="6" y1="17" x2="18" y2="17"/>
+            </svg>
+          </div>
+          <h3 class="font-condensed text-xl font-bold uppercase tracking-wider text-white mb-2">Recetas únicas</h3>
+          <p class="text-sm text-zinc-400 leading-relaxed">Salsas secretas de la casa, combinaciones audaces y equilibrio perfecto en cada bocado.</p>
+        </div>
+
+        <!-- Pilar 4 -->
+        <div class="group bg-surface hover:bg-surfaceLight border border-white/10 hover:border-amberGold/50 rounded-2xl p-6 transition-all duration-300 hover:-translate-y-1 shadow-lg">
+          <div class="w-12 h-12 rounded-xl bg-amberGold/15 border border-amberGold/30 text-amberGold flex items-center justify-center mb-5 group-hover:bg-amberGold group-hover:text-obsidian transition-colors">
+            <svg class="w-6 h-6" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M3 9l9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/>
+              <polyline points="9 22 9 12 15 12 15 22"/>
+            </svg>
+          </div>
+          <h3 class="font-condensed text-xl font-bold uppercase tracking-wider text-white mb-2">Ambiente moderno y acogedor</h3>
+          <p class="text-sm text-zinc-400 leading-relaxed">Te esperamos en Punta Carretas con buena música, luces cálidas y la mejor atención.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- =========================================================
+       SEÇÃO 2: NUESTRO CARTEL (CARDÁPIO COM FOTOS REAIS)
+       ========================================================= -->
+  <section id="cartel" class="relative z-10 py-16 sm:py-24">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="text-center max-w-2xl mx-auto mb-10">
+        <span class="font-condensed text-sm tracking-[0.2em] uppercase text-crimson font-bold">Menú Artesanal</span>
+        <h2 class="font-display text-4xl sm:text-5xl text-amberGold uppercase tracking-wide mt-1">Nuestro Cartel</h2>
+        <p class="text-zinc-400 mt-2 text-base sm:text-lg">Elegí tus favoritas, sumalas al pedido y envialo directo por WhatsApp.</p>
+      </div>
+
+      <!-- Abas de Filtro de Categoria -->
+      <div id="tabs" class="flex items-center justify-center gap-2.5 flex-wrap mb-10" role="tablist" aria-label="Filtrar menú por categoría"></div>
+
+      <!-- Grid de Itens do Cardápio -->
+      <div id="menu" class="grid grid-cols-1 md:grid-cols-2 gap-6"></div>
+
+      <!-- Banner Promocional COMBO BLOODY NIGHT com Fotografia -->
+      <div class="mt-12 relative rounded-3xl overflow-hidden border border-crimson/50 shadow-[0_0_40px_rgba(217,4,41,0.2)]">
+        <img 
+          src="https://images.unsplash.com/photo-1594212699903-ec8a3eca50f5?auto=format&fit=crop&w=1400&q=80" 
+          alt="Combo Bloody Night Burger con papas y bebida"
+          onerror="this.onerror=null;this.src='https://placehold.co/1200x400/1A1A1F/D90429?text=COMBO+BLOODY+NIGHT';"
+          class="absolute inset-0 w-full h-full object-cover object-center opacity-35"
+        >
+        <div class="absolute inset-0 bg-gradient-to-r from-obsidian via-obsidian/90 to-crimson/30"></div>
+        
+        <div class="relative p-7 sm:p-10 flex flex-col md:flex-row items-center justify-between gap-6 text-center md:text-left">
+          <div class="space-y-2 max-w-xl">
+            <span class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-crimson text-white font-condensed text-xs font-bold tracking-widest uppercase">
+              🔥 Promo Especial Nocturna
+            </span>
+            <h3 class="font-display text-3xl sm:text-4xl text-white tracking-wide uppercase">
+              COMBO <span class="text-amberGold">BLOODY NIGHT</span>
+            </h3>
+            <p class="text-zinc-200 text-base sm:text-lg">
+              <strong>Burger + Papas + Bebida</strong> · ¡Consultá las promos del día y combos para compartir!
+            </p>
+          </div>
+          <a href="https://wa.me/59891234567?text=Hola%20Bloody%20Burguer!%20Quiero%20consultar%20por%20el%20COMBO%20BLOODY%20NIGHT%20y%20las%20promos%20del%20d%C3%ADa%20%F0%9F%94%A5" target="_blank" rel="noopener noreferrer" class="shrink-0 bg-amberGold hover:bg-amber-400 text-obsidian font-condensed font-bold text-sm sm:text-base uppercase tracking-wider px-7 py-4 rounded-xl shadow-xl transition-all hover:scale-105">
+            Consultar Promo por WhatsApp
+          </a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- =========================================================
+       SEÇÃO 3: UBICACIÓN & DELIVERY (COM MAPA INTERATIVO)
+       ========================================================= -->
+  <section id="ubicacion" class="relative z-10 py-16 sm:py-24 border-t border-white/5 bg-surface/40">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="grid grid-cols-1 lg:grid-cols-2 gap-8 lg:gap-12">
+        
+        <!-- Bloco Ubicación + Mapa Dark -->
+        <div class="bg-surface border border-white/10 rounded-3xl p-6 sm:p-8 flex flex-col justify-between shadow-xl">
+          <div>
+            <div class="inline-flex items-center gap-2 text-crimson font-condensed text-sm font-bold tracking-[0.18em] uppercase mb-2">
+              <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"/><circle cx="12" cy="10" r="3"/></svg>
+              <span>Ubicación</span>
+            </div>
+            <h2 class="font-display text-3xl sm:text-4xl text-white uppercase tracking-wide">Punta Carretas, Montevideo</h2>
+            <p class="text-amberGold font-semibold text-lg mt-1">Av. 21 de Setiembre 2985</p>
+            <p class="text-zinc-400 text-sm mt-2">¡Un punto de encuentro para los amantes de las buenas hamburguesas!</p>
+
+            <!-- Mapa Real Incorporado (Estilizado Dark Mode) -->
+            <div class="relative mt-5 rounded-2xl overflow-hidden border border-white/15 h-64 bg-zinc-900 shadow-inner">
+              <iframe 
+                title="Mapa de ubicación Bloody Burguer en Av. 21 de Setiembre 2985, Punta Carretas, Montevideo"
+                src="https://www.openstreetmap.org/export/embed.html?bbox=-56.1635%2C-34.9225%2C-56.1515%2C-34.9145&amp;layer=mapnik&amp;marker=-34.9185%2C-56.1575"
+                class="w-full h-full border-0 dark-map-frame"
+                loading="lazy"
+                referrerpolicy="no-referrer-when-downgrade"
+              ></iframe>
+              <div class="pointer-events-none absolute bottom-3 left-3 bg-obsidian/90 backdrop-blur-md border border-crimson/50 px-3 py-1.5 rounded-xl flex items-center gap-2 shadow-lg">
+                <span class="w-2.5 h-2.5 rounded-full bg-crimson animate-ping"></span>
+                <span class="font-condensed text-xs font-bold tracking-wider uppercase text-white">Bloody Burguer · 21 de Setiembre</span>
+              </div>
+            </div>
+          </div>
+
+          <div class="mt-6 flex flex-wrap gap-3">
+            <a href="https://www.google.com/maps/search/?api=1&query=Av.+21+de+Setiembre+2985+Montevideo" target="_blank" rel="noopener noreferrer" class="w-full sm:w-auto inline-flex items-center justify-center gap-2 bg-surfaceLight hover:bg-zinc-800 text-amberGold border border-amberGold/50 font-condensed font-bold text-sm uppercase tracking-wider px-5 py-3 rounded-xl transition-colors">
+              <span>Abrir en Google Maps</span>
+              <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"/><polyline points="15 3 21 3 21 9"/><line x1="10" y1="14" x2="21" y2="3"/></svg>
+            </a>
+          </div>
+        </div>
+
+        <!-- Bloco Delivery & Zonas -->
+        <div class="bg-surface border border-white/10 rounded-3xl p-6 sm:p-8 flex flex-col justify-between shadow-xl relative overflow-hidden">
+          <!-- Fotografia de fundo sutil -->
+          <img 
+            src="https://images.unsplash.com/photo-1550547660-d9450f859349?auto=format&fit=crop&w=900&q=75" 
+            alt="Hamburguesa artesanal lista para delivery"
+            onerror="this.style.display='none'"
+            class="absolute right-0 bottom-0 w-64 h-64 object-cover opacity-10 pointer-events-none rounded-tl-full"
+          >
+
+          <div class="relative">
+            <div class="inline-flex items-center gap-2 text-amberGold font-condensed text-sm font-bold tracking-[0.18em] uppercase mb-2">
+              <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><circle cx="18.5" cy="17.5" r="3.5"/><circle cx="5.5" cy="17.5" r="3.5"/><circle cx="15" cy="5" r="1"/><path d="M12 17.5V14l-3-3 4-3 2 3h2"/></svg>
+              <span>¿Para qué atendemos?</span>
+            </div>
+            <h2 class="font-display text-3xl sm:text-4xl text-white uppercase tracking-wide">Delivery en Montevideo</h2>
+            <p class="text-zinc-400 text-sm mt-2">Tocá tu barrio para seleccionarlo automáticamente en tu pedido:</p>
+
+            <!-- Chips Interativos de Bairros -->
+            <div id="barrio-chips" class="flex flex-wrap gap-2.5 mt-5">
+              <button type="button" data-barrio="Punta Carretas" class="barrio-chip px-4 py-2 rounded-full bg-surfaceLight hover:bg-crimson/20 border border-white/10 hover:border-crimson text-sm font-medium text-zinc-200 transition-all cursor-pointer">Punta Carretas</button>
+              <button type="button" data-barrio="Pocitos" class="barrio-chip px-4 py-2 rounded-full bg-surfaceLight hover:bg-crimson/20 border border-white/10 hover:border-crimson text-sm font-medium text-zinc-200 transition-all cursor-pointer">Pocitos</button>
+              <button type="button" data-barrio="Parque Rodó" class="barrio-chip px-4 py-2 rounded-full bg-surfaceLight hover:bg-crimson/20 border border-white/10 hover:border-crimson text-sm font-medium text-zinc-200 transition-all cursor-pointer">Parque Rodó</button>
+              <button type="button" data-barrio="Cordón" class="barrio-chip px-4 py-2 rounded-full bg-surfaceLight hover:bg-crimson/20 border border-white/10 hover:border-crimson text-sm font-medium text-zinc-200 transition-all cursor-pointer">Cordón</button>
+              <button type="button" data-barrio="Centro" class="barrio-chip px-4 py-2 rounded-full bg-surfaceLight hover:bg-crimson/20 border border-white/10 hover:border-crimson text-sm font-medium text-zinc-200 transition-all cursor-pointer">Centro</button>
+              <button type="button" data-barrio="Malvín" class="barrio-chip px-4 py-2 rounded-full bg-surfaceLight hover:bg-crimson/20 border border-white/10 hover:border-crimson text-sm font-medium text-zinc-200 transition-all cursor-pointer">Malvín</button>
+              <button type="button" data-barrio="Carrasco" class="barrio-chip px-4 py-2 rounded-full bg-surfaceLight hover:bg-crimson/20 border border-white/10 hover:border-crimson text-sm font-medium text-zinc-200 transition-all cursor-pointer">Carrasco</button>
+              <button type="button" data-barrio="Otro" class="barrio-chip px-4 py-2 rounded-full bg-surfaceLight hover:bg-crimson/20 border border-white/10 hover:border-crimson text-sm font-medium text-amberGold transition-all cursor-pointer">+ Consultar otra zona</button>
+            </div>
+          </div>
+
+          <div class="relative mt-8 p-5 rounded-2xl bg-gradient-to-r from-crimson/20 to-amberGold/10 border border-crimson/30">
+            <p class="font-display text-2xl text-white uppercase tracking-wide">
+              “¡Disfrutá la mejor hamburguesa en Montevideo!”
+            </p>
+            <p class="text-xs sm:text-sm text-zinc-300 mt-1">
+              Horarios de atención: Todos los días de <strong class="text-amberGold">19:00 a 00:00 hs</strong>.
+            </p>
+          </div>
+        </div>
+
+      </div>
+    </div>
+  </section>
+
+  <!-- =========================================================
+       FOOTER & CONTACTO
+       ========================================================= -->
+  <footer id="contacto" class="relative z-10 border-t border-white/10 bg-obsidian pt-14 pb-10">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="flex flex-col md:flex-row items-center justify-between gap-8 pb-10 border-b border-white/10 text-center md:text-left">
+        <div>
+          <span class="font-display text-3xl tracking-wider text-white">BLOODY<span class="text-crimson">BURGUER</span></span>
+          <p class="text-zinc-400 text-sm mt-1">Av. 21 de Setiembre 2985 · Punta Carretas, Montevideo</p>
+          <p class="text-zinc-500 text-xs mt-1">Reservas por WhatsApp o redes sociales.</p>
+        </div>
+
+        <div class="flex flex-wrap items-center justify-center gap-4">
+          <a href="https://wa.me/59891234567" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-2.5 px-5 py-3 rounded-xl bg-surfaceLight hover:bg-emerald-600/20 border border-white/10 hover:border-emerald-500/50 text-white text-sm font-semibold transition-all">
+            <span class="text-emerald-400">📱</span>
+            <span>+598 91 234 567</span>
+          </a>
+          <a href="https://instagram.com/bloodyburguer.uy" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-2.5 px-5 py-3 rounded-xl bg-surfaceLight hover:bg-pink-600/20 border border-white/10 hover:border-pink-500/50 text-white text-sm font-semibold transition-all">
+            <span class="text-pink-400">📸</span>
+            <span>@bloodyburguer.uy</span>
+          </a>
+        </div>
+      </div>
+
+      <div class="pt-6 flex flex-col sm:flex-row items-center justify-between gap-4 text-xs text-zinc-500">
+        <p>© 2026 Bloody Burguer Montevideo. Todos los derechos reservados.</p>
+        <p>¡Seguinos y etiquetanos en tu bajón!</p>
+      </div>
+    </div>
+  </footer>
+
+  <!-- =========================================================
+       BARRA FLUTUANTE INFERIOR DE PEDIDO RÁPIDO
+       ========================================================= -->
+  <div class="fixed bottom-0 inset-x-0 z-30 bg-surface/95 backdrop-blur-xl border-t border-white/15 px-4 py-3 shadow-[0_-10px_30px_rgba(0,0,0,0.6)]">
+    <div class="max-w-7xl mx-auto flex items-center justify-between gap-4">
+      <div class="flex items-center gap-3">
+        <div class="relative w-10 h-10 rounded-xl bg-crimson/20 border border-crimson/40 flex items-center justify-center text-crimson">
+          <svg class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><circle cx="9" cy="21" r="1"/><circle cx="20" cy="21" r="1"/><path d="M1 1h4l2.68 13.39a2 2 0 0 0 2 1.61h9.72a2 2 0 0 0 2-1.61L23 6H6"/></svg>
+          <span id="bar-count" class="absolute -top-1.5 -right-1.5 min-w-[20px] h-5 px-1 rounded-full bg-amberGold text-obsidian font-condensed font-bold text-xs flex items-center justify-center">0</span>
+        </div>
+        <div>
+          <div class="text-xs text-zinc-400">Tu pedido actual</div>
+          <div id="bar-total" class="font-condensed text-xl font-bold text-amberGold leading-none">$0</div>
+        </div>
+      </div>
+
+      <button id="open-drawer-btn" type="button" class="bg-crimson hover:bg-crimsonHover text-white font-condensed font-bold text-sm sm:text-base uppercase tracking-wider px-6 py-3 rounded-xl shadow-lg shadow-crimson/30 transition-all active:scale-95 cursor-pointer">
+        Ver pedido
+      </button>
+    </div>
+  </div>
+
+  <!-- =========================================================
+       BACKDROP & SLIDE-OVER CART DRAWER
+       ========================================================= -->
+  <div id="drawer-backdrop" class="fixed inset-0 z-40 bg-black/75 backdrop-blur-sm opacity-0 pointer-events-none transition-opacity duration-300"></div>
+
+  <aside id="drawer" aria-label="Carrito de pedido" class="fixed top-0 right-0 z-50 h-full w-full max-w-md bg-surface border-l border-white/15 shadow-2xl transform translate-x-full transition-transform duration-300 ease-out flex flex-col">
+    <!-- Cabeçalho do Carrinho -->
+    <div class="p-5 border-b border-white/10 flex items-center justify-between">
+      <div>
+        <h3 class="font-display text-2xl text-amberGold uppercase tracking-wide">Tu Pedido</h3>
+        <p class="text-xs text-zinc-400">Envío directo sin comisiones por WhatsApp</p>
+      </div>
+      <button id="close-drawer-btn" type="button" aria-label="Cerrar carrito" class="w-9 h-9 rounded-full bg-surfaceLight hover:bg-zinc-800 text-zinc-300 flex items-center justify-center transition-colors cursor-pointer">
+        ✕
+      </button>
+    </div>
+
+    <!-- Lista de Itens -->
+    <div id="cart-lines" class="flex-1 overflow-y-auto p-5 space-y-3"></div>
+
+    <!-- Rodapé do Carrinho (Seletor de Bairro + Total + Enviar) -->
+    <div class="p-5 border-t border-white/10 bg-obsidian/70 space-y-4">
+      <div>
+        <label for="zone-select" class="block font-condensed text-xs uppercase tracking-widest text-zinc-400 mb-1.5">
+          Barrio de entrega (Montevideo)
+        </label>
+        <select id="zone-select" class="w-full px-3.5 py-2.5 rounded-xl bg-surfaceLight border border-white/15 text-white text-sm focus:outline-none focus:border-amberGold">
+          <option value="">Elegí tu barrio…</option>
+          <option value="Punta Carretas">Punta Carretas</option>
+          <option value="Pocitos">Pocitos</option>
+          <option value="Parque Rodó">Parque Rodó</option>
+          <option value="Cordón">Cordón</option>
+          <option value="Centro">Centro</option>
+          <option value="Malvín">Malvín</option>
+          <option value="Carrasco">Carrasco</option>
+          <option value="Retiro en local (Av. 21 de Setiembre 2985)">Retiro en local (Av. 21 de Setiembre 2985)</option>
+          <option value="Otro">Otro barrio (consultar)</option>
+        </select>
+      </div>
+
+      <div class="flex items-center justify-between pt-1">
+        <span class="text-sm font-medium text-zinc-300">Total estimado</span>
+        <span id="drawer-total" class="font-display text-3xl text-amberGold tracking-wide">$0</span>
+      </div>
+
+      <button id="send-whatsapp-btn" type="button" class="w-full py-3.5 px-5 rounded-xl bg-crimson hover:bg-crimsonHover text-white font-condensed font-bold text-base uppercase tracking-wider shadow-lg shadow-crimson/40 transition-all flex items-center justify-center gap-2 cursor-pointer">
+        <span>Pedir por WhatsApp</span>
+        <svg class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M5 12h14M13 5l7 7-7 7"/></svg>
+      </button>
+
+      <button id="keep-browsing-btn" type="button" class="w-full py-2.5 px-4 rounded-xl bg-transparent hover:bg-white/5 border border-white/15 text-zinc-300 font-condensed text-sm uppercase tracking-wider transition-colors cursor-pointer">
+        Seguir viendo el cartel
+      </button>
+    </div>
+  </aside>
+
+  <!-- Toast de Notificação (Substitui alert()) -->
+  <div id="toast" role="status" aria-live="polite" class="fixed top-20 right-4 z-50 pointer-events-none transform translate-y-2 opacity-0 transition-all duration-300">
+    <div id="toast-box" class="bg-surfaceLight border border-amberGold/50 text-white px-4 py-3 rounded-2xl shadow-2xl flex items-center gap-3 text-sm font-medium">
+      <span id="toast-icon" class="text-amberGold text-base">🍔</span>
+      <span id="toast-msg">Agregado al pedido</span>
+    </div>
+  </div>
+
+  <!-- =========================================================
+       JAVASCRIPT: CARDÁPIO, HORÁRIO MONTEVIDÉU E CARRINHO WHATSAPP
+       ========================================================= -->
+  <script>
+    const PHONE = "59891234567";
+    const OPEN_H = 19;
+    const CLOSE_H = 24;
+
+    const ITEMS = [
+      {
+        id: 1,
+        c: "Hamburguesas",
+        n: "Clásica Bloody",
+        d: "La de la casa: medallón artesanal jugoso, cheddar, lechuga fresca, tomate y salsa Bloody secreta.",
+        p: 450,
+        badge: "Clásica",
+        img: "https://images.unsplash.com/photo-1571091718767-18b5b1457add?auto=format&fit=crop&w=700&q=80"
+      },
+      {
+        id: 2,
+        c: "Hamburguesas",
+        n: "Cheddar Bacon",
+        d: "Doble queso cheddar fundido, tiras de bacon ahumado bien crocante y pan brioche tostado.",
+        p: 520,
+        badge: "Top Ventas",
+        img: "https://images.unsplash.com/photo-1553979459-d2229ba7433b?auto=format&fit=crop&w=700&q=80"
+      },
+      {
+        id: 3,
+        c: "Hamburguesas",
+        n: "Doble Burguer",
+        d: "Doble carne smash con costra perfecta, doble cheddar y nuestra salsa especial de la casa.",
+        p: 620,
+        badge: "Doble Smash",
+        img: "https://images.unsplash.com/photo-1586190848861-99aa4a171e90?auto=format&fit=crop&w=700&q=80"
+      },
+      {
+        id: 4,
+        c: "Hamburguesas",
+        n: "BBQ Especial",
+        d: "Carne a la plancha, aros de cebolla crispy, cheddar, bacon y salsa barbacoa ahumada.",
+        p: 580,
+        badge: "Ahumada",
+        img: "https://images.unsplash.com/photo-1596662951482-0c4ba74a6df6?auto=format&fit=crop&w=700&q=80"
+      },
+      {
+        id: 5,
+        c: "Hamburguesas",
+        n: "Veggie Burger",
+        d: "Medallón artesanal de vegetales y legumbres, queso fundido, rúcula fresca y alioli suave.",
+        p: 480,
+        badge: "Veggie",
+        img: "https://images.unsplash.com/photo-1520072959219-c595dc870360?auto=format&fit=crop&w=700&q=80"
+      },
+      {
+        id: 6,
+        c: "Acompañamientos",
+        n: "Papas Clásicas",
+        d: "Bastones de papa seleccionados, dorados y crocantes por fuera, suaves por dentro.",
+        p: 200,
+        badge: "Crocantes",
+        img: "https://images.unsplash.com/photo-1573080496219-bb080dd4f877?auto=format&fit=crop&w=700&q=80"
+      },
+      {
+        id: 7,
+        c: "Acompañamientos",
+        n: "Papas Cheddar y Bacon",
+        d: "Porción generosa de papas fritas bañadas en crema de cheddar caliente y lluvia de bacon.",
+        p: 280,
+        badge: "Para compartir",
+        img: "https://images.unsplash.com/photo-1585109649139-366815a0d713?auto=format&fit=crop&w=700&q=80"
+      },
+      {
+        id: 8,
+        c: "Bebidas",
+        n: "Bebida",
+        d: "Refrescos línea Coca-Cola, aguas minerales con o sin gas y cervezas bien frías.",
+        p: 150,
+        badge: "Bien fría",
+        img: "https://images.unsplash.com/photo-1513558161293-cdaf765ed2fd?auto=format&fit=crop&w=700&q=80"
+      }
+    ];
+
+    const CATS = ["Todos", "Hamburguesas", "Acompañamientos", "Bebidas"];
+    let activeCat = "Todos";
+    const cart = {};
+    let toastTimer = null;
+
+    const $ = (sel) => document.querySelector(sel);
+    const fmt = (n) => "$" + n;
+
+    // Notificação Toast elegante (sem alert)
+    function showToast(message, type = "success") {
+      const toast = $("#toast");
+      const box = $("#toast-box");
+      const icon = $("#toast-icon");
+      const msg = $("#toast-msg");
+
+      msg.textContent = message;
+      if (type === "warn") {
+        box.className = "bg-surfaceLight border border-crimson text-white px-4 py-3 rounded-2xl shadow-2xl flex items-center gap-3 text-sm font-medium";
+        icon.textContent = "⚠️";
+      } else {
+        box.className = "bg-surfaceLight border border-amberGold/60 text-white px-4 py-3 rounded-2xl shadow-2xl flex items-center gap-3 text-sm font-medium";
+        icon.textContent = "🍔";
+      }
+
+      toast.classList.remove("translate-y-2", "opacity-0");
+      clearTimeout(toastTimer);
+      toastTimer = setTimeout(() => {
+        toast.classList.add("translate-y-2", "opacity-0");
+      }, 2600);
+    }
+
+    // Renderizar Abas de Categorias
+    function renderTabs() {
+      $("#tabs").innerHTML = CATS.map((c) => {
+        const isActive = c === activeCat;
+        return `<button type="button" data-cat="${c}" class="px-5 py-2.5 rounded-full font-condensed text-sm uppercase tracking-widest transition-all cursor-pointer ${
+          isActive
+            ? "bg-crimson text-white shadow-lg shadow-crimson/40 border border-crimson"
+            : "bg-surfaceLight text-zinc-400 hover:text-white border border-white/10 hover:border-white/25"
+        }">${c}</button>`;
+      }).join("");
+    }
+
+    // Renderizar Cards do Cardápio com Fotos Reais
+    function renderMenu() {
+      const filtered = ITEMS.filter((item) => activeCat === "Todos" || item.c === activeCat);
+      $("#menu").innerHTML = filtered
+        .map(
+          (item) => `
+          <article class="group bg-surface hover:bg-surfaceLight/90 border border-white/10 hover:border-crimson/40 rounded-2xl overflow-hidden flex flex-col sm:flex-row transition-all duration-300 shadow-lg">
+            <!-- Imagem do Prato -->
+            <div class="relative sm:w-44 md:w-48 h-48 sm:h-auto shrink-0 overflow-hidden bg-zinc-900">
+              <img 
+                src="${item.img}" 
+                alt="${item.n}" 
+                loading="lazy"
+                onerror="this.onerror=null;this.src='https://placehold.co/400x400/1A1A1F/FFB703?text=${encodeURIComponent(item.n)}';"
+                class="w-full h-full object-cover object-center group-hover:scale-105 transition-transform duration-500"
+              >
+              <span class="absolute top-2.5 left-2.5 px-2.5 py-0.5 rounded-full bg-obsidian/85 backdrop-blur-md border border-white/10 font-condensed text-[11px] uppercase tracking-wider text-amberGold">
+                ${item.badge}
+              </span>
+            </div>
+
+            <!-- Conteúdo & Botão -->
+            <div class="p-5 flex-1 flex flex-col justify-between gap-4">
+              <div>
+                <div class="flex items-start justify-between gap-2">
+                  <h3 class="font-condensed text-xl font-bold uppercase tracking-wide text-white group-hover:text-amberGold transition-colors">
+                    ${item.n}
+                  </h3>
+                  <span class="font-condensed text-2xl font-bold text-amberGold shrink-0">
+                    ${fmt(item.p)}
+                  </span>
+                </div>
+                <p class="text-sm text-zinc-400 mt-1.5 leading-relaxed">
+                  ${item.d}
+                </p>
+              </div>
+
+              <div class="flex items-center justify-between pt-2 border-t border-white/5">
+                <span class="text-xs font-condensed uppercase tracking-widest text-zinc-500">${item.c}</span>
+                <button type="button" data-add="${item.id}" class="inline-flex items-center gap-1.5 bg-crimson hover:bg-crimsonHover text-white font-condensed font-bold text-xs uppercase tracking-widest px-4 py-2.5 rounded-xl shadow-md shadow-crimson/25 transition-all active:scale-95 cursor-pointer">
+                  <span>+ Agregar</span>
+                </button>
+              </div>
+            </div>
+          </article>
+        `
+        )
+        .join("");
+    }
+
+    // Adicionar item rápido (usado também pelo Hero)
+    function quickAdd(id) {
+      const item = ITEMS.find((x) => x.id === id);
+      if (!item) return;
+      cart[id] = (cart[id] || 0) + 1;
+      renderCart();
+      showToast(`+1 ${item.n} agregado al pedido`);
+    }
+
+    // Renderizar Carrinho Lateral
+    function renderCart() {
+      const ids = Object.keys(cart).filter((k) => cart[k] > 0);
+      let total = 0;
+      let count = 0;
+
+      if (!ids.length) {
+        $("#cart-lines").innerHTML = `
+          <div class="h-full flex flex-col items-center justify-center text-center py-12 px-4">
+            <div class="w-16 h-16 rounded-2xl bg-surfaceLight border border-white/10 flex items-center justify-center text-3xl mb-3">🍔</div>
+            <p class="font-condensed text-lg uppercase tracking-wide text-zinc-300">Tu carrito está vacío</p>
+            <p class="text-xs text-zinc-500 mt-1">Agregá hamburguesas, papas o bebidas desde Nuestro Cartel.</p>
+          </div>
+        `;
+      } else {
+        $("#cart-lines").innerHTML = ids
+          .map((k) => {
+            const item = ITEMS.find((x) => x.id == k);
+            const qty = cart[k];
+            const subtotal = item.p * qty;
+            total += subtotal;
+            count += qty;
+
+            return `
+              <div class="flex items-center gap-3 p-3 rounded-2xl bg-surfaceLight/80 border border-white/10">
+                <img 
+                  src="${item.img}" 
+                  alt="${item.n}" 
+                  onerror="this.onerror=null;this.src='https://placehold.co/100x100/1A1A1F/FFB703?text=BB';"
+                  class="w-14 h-14 rounded-xl object-cover shrink-0 bg-zinc-900"
+                >
+                <div class="flex-1 min-w-0">
+                  <h4 class="font-condensed text-base font-bold uppercase tracking-wide text-white truncate">${item.n}</h4>
+                  <div class="text-xs text-amberGold font-semibold">${fmt(subtotal)} <span class="text-zinc-500 font-normal">(${fmt(item.p)} c/u)</span></div>
+                </div>
+                <div class="flex items-center gap-2 bg-obsidian px-2 py-1 rounded-xl border border-white/10">
+                  <button type="button" data-dec="${k}" aria-label="Quitar uno" class="w-6 h-6 rounded-lg bg-surfaceLight hover:bg-crimson text-white font-bold flex items-center justify-center transition-colors cursor-pointer">−</button>
+                  <span class="font-condensed font-bold text-sm w-4 text-center">${qty}</span>
+                  <button type="button" data-inc="${k}" aria-label="Agregar uno" class="w-6 h-6 rounded-lg bg-surfaceLight hover:bg-crimson text-white font-bold flex items-center justify-center transition-colors cursor-pointer">+</button>
+                </div>
+              </div>
+            `;
+          })
+          .join("");
+      }
+
+      $("#bar-count").textContent = count;
+      $("#bar-total").textContent = fmt(total);
+      $("#drawer-total").textContent = fmt(total);
+      return total;
+    }
+
+    // Status ao vivo no fuso de Montevidéu (19:00 - 24:00)
+    function updateStatus() {
+      try {
+        const hourStr = new Intl.DateTimeFormat("en-GB", {
+          hour: "numeric",
+          hour12: false,
+          timeZone: "America/Montevideo"
+        }).format(new Date());
+        const h = parseInt(hourStr, 10) % 24;
+        const isOpen = h >= OPEN_H && h < CLOSE_H;
+
+        const dot = $("#status-dot");
+        const text = $("#status-text");
+
+        if (isOpen) {
+          dot.className = "w-2 h-2 rounded-full bg-emerald-400 animate-pulse";
+          text.textContent = "Abierto ahora · Hasta 00:00";
+        } else {
+          dot.className = "w-2 h-2 rounded-full bg-crimson";
+          text.textContent = `Cerrado · Abrimos ${OPEN_H}:00 hs`;
+        }
+      } catch (e) {
+        $("#status-text").textContent = "19:00 – 00:00 hs";
+      }
+    }
+
+    // Abrir e Fechar Drawer
+    function openDrawer() {
+      $("#drawer").classList.remove("translate-x-full");
+      $("#drawer-backdrop").classList.remove("opacity-0", "pointer-events-none");
+    }
+
+    function closeDrawer() {
+      $("#drawer").classList.add("translate-x-full");
+      $("#drawer-backdrop").classList.add("opacity-0", "pointer-events-none");
+    }
+
+    // Delegação de Eventos
+    document.addEventListener("click", (e) => {
+      const btn = e.target.closest("button");
+      if (!btn) return;
+
+      if (btn.dataset.cat) {
+        activeCat = btn.dataset.cat;
+        renderTabs();
+        renderMenu();
+      } else if (btn.dataset.add) {
+        quickAdd(Number(btn.dataset.add));
+      } else if (btn.dataset.inc) {
+        cart[btn.dataset.inc]++;
+        renderCart();
+      } else if (btn.dataset.dec) {
+        cart[btn.dataset.dec]--;
+        if (cart[btn.dataset.dec] <= 0) delete cart[btn.dataset.dec];
+        renderCart();
+      } else if (btn.dataset.barrio) {
+        const barrio = btn.dataset.barrio;
+        $("#zone-select").value = barrio;
+        document.querySelectorAll(".barrio-chip").forEach((chip) => {
+          chip.classList.remove("bg-crimson", "text-white", "border-crimson");
+        });
+        btn.classList.add("bg-crimson", "text-white", "border-crimson");
+        showToast(`Zona seleccionada: ${barrio}`);
+      }
+    });
+
+    $("#open-drawer-btn").addEventListener("click", openDrawer);
+    $("#close-drawer-btn").addEventListener("click", closeDrawer);
+    $("#keep-browsing-btn").addEventListener("click", closeDrawer);
+    $("#drawer-backdrop").addEventListener("click", closeDrawer);
+
+    // Gerar Pedido no WhatsApp
+    $("#send-whatsapp-btn").addEventListener("click", () => {
+      const ids = Object.keys(cart).filter((k) => cart[k] > 0);
+      if (!ids.length) {
+        showToast("Agregá algo al pedido primero 🍔", "warn");
+        return;
+      }
+
+      const zone = $("#zone-select").value;
+      if (!zone) {
+        showToast("Elegí tu barrio para el delivery.", "warn");
+        $("#zone-select").focus();
+        return;
+      }
+
+      let total = 0;
+      const lines = ids.map((k) => {
+        const item = ITEMS.find((x) => x.id == k);
+        const sub = item.p * cart[k];
+        total += sub;
+        return `• ${cart[k]}x ${item.n} (${fmt(sub)})`;
+      });
+
+      const msg = `Hola Bloody Burguer! 🍔 Quiero hacer el siguiente pedido:\n\n${lines.join(
+        "\n"
+      )}\n\n📍 Zona / Entrega: ${zone}\n💰 Total: ${fmt(total)}`;
+
+      window.open(`https://wa.me/${PHONE}?text=${encodeURIComponent(msg)}`, "_blank", "noopener");
+    });
+
+    // Inicialização
+    renderTabs();
+    renderMenu();
+    renderCart();
+    updateStatus();
+    setInterval(updateStatus, 60000);
+  </script>
+</body>
+</html>
